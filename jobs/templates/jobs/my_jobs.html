@@ -1,0 +1,20 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<h2>My Job Posts</h2>
+<table class="table table-bordered">
+    <tr>
+        <th>Title</th><th>Category</th><th>Openings</th><th>Skills</th><th></th>
+    </tr>
+    {% for job in jobs %}
+    <tr>
+        <td>{{ job.title }}</td>
+        <td>{{ job.category }}</td>
+        <td>{{ job.openings }}</td>
+        <td>{{ job.skills }}</td>
+        <td><a href="{% url 'job_detail' job.id %}" class="btn btn-sm btn-primary">View</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">You have not posted any jobs yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

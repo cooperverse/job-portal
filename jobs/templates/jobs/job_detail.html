@@ -1,0 +1,44 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<h2>{{ job.title }}</h2>
+<p>
+    Company: {{ job.recruiter.profile.company_name }}<br>
+    Category: {{ job.category }}<br>
+    Openings: {{ job.openings }}<br>
+    Skills needed: {{ job.skills }}
+</p>
+<p>{{ job.description }}</p>
+
+{% if profile.user_type == 'jobseeker' %}
+    {% if already_applied %}
+        <button class="btn btn-success" disabled>Already Applied</button>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Apply Now</button>
+        </form>
+    {% endif %}
+{% endif %}
+
+{% if job.recruiter == user %}
+    <h4 class="mt-4">Applicants</h4>
+    <table class="table table-bordered">
+        <tr><th>Name</th><th>Skills</th><th>Resume</th></tr>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.jobseeker.profile.display_name }}</td>
+            <td>{{ app.jobseeker.profile.skills }}</td>
+            <td>
+                {% if app.jobseeker.profile.resume %}
+                    <a href="{{ app.jobseeker.profile.resume.url }}">Download</a>
+                {% else %}
+                    No resume
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No applicants yet.</td></tr>
+        {% endfor %}
+    </table>
+{% endif %}
+{% endblock %}

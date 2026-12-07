@@ -1,0 +1,27 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<h2>Job Seekers Matching My Jobs</h2>
+
+{% for item in results %}
+<div class="card mb-3">
+    <div class="card-header">{{ item.job.title }} (needs: {{ item.job.skills }})</div>
+    <div class="card-body">
+        {% for p in item.people %}
+            <p>
+                <b>{{ p.seeker.display_name }}</b> -
+                {% for skill in p.common %}
+                    <span class="badge bg-success">{{ skill }}</span>
+                {% endfor %}
+                {% if p.seeker.resume %}
+                    <a href="{{ p.seeker.resume.url }}">Resume</a>
+                {% endif %}
+            </p>
+        {% empty %}
+            <p>No matching job seekers yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% empty %}
+<p>You have no job posts yet. <a href="{% url 'post_job' %}">Post a job</a>.</p>
+{% endfor %}
+{% endblock %}

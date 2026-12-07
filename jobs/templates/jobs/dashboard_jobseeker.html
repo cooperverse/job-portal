@@ -1,0 +1,23 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<h2>Jobs That Match My Skills</h2>
+<p>Add your skills in your <a href="{% url 'profile' %}">profile</a> to see matching jobs.</p>
+
+{% for item in matches %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5>{{ item.job.title }}</h5>
+        <p>
+            Category: {{ item.job.category }}<br>
+            Matched skills:
+            {% for skill in item.common %}
+                <span class="badge bg-success">{{ skill }}</span>
+            {% endfor %}
+        </p>
+        <a href="{% url 'job_detail' item.job.id %}" class="btn btn-primary btn-sm">View & Apply</a>
+    </div>
+</div>
+{% empty %}
+<p>No matching jobs yet.</p>
+{% endfor %}
+{% endblock %}
